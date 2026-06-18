@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anand Kumar — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --border: #1e1e2a;
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --mono: 'DM Mono', monospace;
+      --sans: 'Space Grotesk', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo { font-family: var(--mono); font-size: 0.9rem; color: var(--accent2); letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 0.88rem; text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-family: var(--mono); font-size: 0.8rem; color: var(--accent);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-tag::before { content: '//'; color: var(--muted); }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 .name-line { display: block; }
+    .hero h1 .accent-word { color: var(--accent2); }
+
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 520px;
+      line-height: 1.7; margin-bottom: 3rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
+      border-radius: 6px; text-decoration: none; transition: all 0.2s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent2); }
+
+    /* Status chip */
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--mono); font-size: 0.75rem; color: #4ade80;
+      padding: 0.35rem 0.85rem; border: 1px solid rgba(74,222,128,0.2);
+      border-radius: 999px; background: rgba(74,222,128,0.05);
+      margin-bottom: 2rem;
+    }
+    .status-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-family: var(--mono); font-size: 0.75rem; color: var(--accent);
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 3.5rem;
+    }
+    .divider { border: none; border-top: 1px solid var(--border); }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .about-text p { font-size: 1.05rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.2rem; }
+    .about-text p strong { color: var(--text); }
+
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .stat-card {
+      padding: 1.5rem; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--surface);
+    }
+    .stat-num { font-family: var(--mono); font-size: 2rem; font-weight: 500; color: var(--accent2); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+
+    /* ── SKILLS ── */
+    .skills-section { background: var(--surface); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;
+    }
+    .skill-group {
+      padding: 2rem; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--bg);
+    }
+    .skill-group h3 {
+      font-family: var(--mono); font-size: 0.8rem; color: var(--accent);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-family: var(--mono); font-size: 0.78rem;
+      padding: 0.3rem 0.75rem; border-radius: 4px;
+      background: rgba(108,99,255,0.1); color: var(--accent2);
+      border: 1px solid rgba(108,99,255,0.2);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;
+    }
+    .project-card {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-num {
+      font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .project-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .project-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+    .stack-tag {
+      font-family: var(--mono); font-size: 0.72rem; color: var(--muted);
+      padding: 0.2rem 0.6rem; border: 1px solid var(--border); border-radius: 3px;
+    }
+    .project-link { font-size: 0.85rem; color: var(--accent2); text-decoration: none; }
+    .project-link:hover { text-decoration: underline; }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); padding: 2.5rem;
+      display: flex; gap: 2rem; align-items: flex-start;
+      max-width: 720px;
+    }
+    .edu-icon {
+      width: 52px; height: 52px; border-radius: 10px;
+      background: rgba(108,99,255,0.15); display: flex; align-items: center;
+      justify-content: center; font-size: 1.5rem; flex-shrink: 0;
+    }
+    .edu-body h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .edu-body .inst { font-size: 0.95rem; color: var(--accent2); margin-bottom: 0.5rem; }
+    .edu-body .period { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    .contact-section { background: var(--surface); text-align: center; }
+    .contact-section .section-title { margin-bottom: 1rem; }
+    .contact-sub { color: var(--muted); margin-bottom: 3rem; font-size: 1rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 1.5rem;
+      border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); text-decoration: none; font-size: 0.9rem;
+      transition: all 0.2s; background: var(--bg);
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent2); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 4rem; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer span { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 6rem 1.5rem 4rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">perumala.anand</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="status-chip">
+    <span class="dot"></span>
+    Open to internships &amp; collaborations
+  </div>
+  <div class="hero-tag">Computer Science Student</div>
+  <h1>
+    <span class="name-line">Perumala</span>
+    <span class="name-line accent-word">Anand Kumar</span>
+  </h1>
+  <p class="hero-sub">
+    CS undergrad at MRCET,I am currently seeking internship and entry-level job opportunities where I can apply my technical knowledge, gain real-world experience
+  </p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn btn-primary">View My Work</a>
+    <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">// about me</p>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm <strong>Perumala Anand Kumar</strong>, a BTech Computer Science student at <strong>Malla Reddy College of Engineering &amp; Technology</strong>, Hyderabad (CGPA: 7.62/10). I build real-world software and enjoy turning ideas into functional, impactful products.
+      </p>
+      <p>
+        I've completed a <strong>Web Development virtual internship at CodSoft</strong> and earned a <strong>Python Training certification from NSIC</strong> with an A1 grade. I thrive in collaborative environments and love picking up new technologies fast.
+      </p>
+      <p>
+        Currently looking for <strong>internships and open-source projects</strong> where I can apply my skills and grow as a developer.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">2024</div>
+        <div class="stat-label">Started BTech</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">CSE</div>
+        <div class="stat-label">Specialization</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">HYD</div>
+        <div class="stat-label">Based in Hyderabad</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Curiosity Level</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <p class="section-label">// what I work with</p>
+  <h2 class="section-title">Skills &amp; Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Java</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Web Development</h3>
+      <div class="skill-tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Databases</h3>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Certifications</h3>
+      <div class="skill-tags">
+        <span class="tag">Python Training — NSIC (A1)</span>
+        <span class="tag">Web Dev — CodSoft</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">// things I've built</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <h3>Attendance Management System</h3>
+      <p>Automates the process of recording, managing, and analyzing attendance records. Generates instant reports, ensures data security &amp; scalability, and improves transparency in attendance tracking.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">HTML</span>
+        <span class="stack-tag">CSS</span>
+        <span class="stack-tag">JavaScript</span>
+      </div>
+      <a href="https://github.com/Bobbyanand" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <h3>Interior Designs Platform</h3>
+      <p>A comprehensive digital solution for managing interior design projects — replacing manual, paper-based processes. Features design concept development, space planning, furniture selection, and project management tools.</p>
+      <div class="project-stack">
+        <span class="stack-tag">HTML</span>
+        <span class="stack-tag">CSS</span>
+      </div>
+      <a href="https://github.com/Bobbyanand" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">// where I'm learning</p>
+  <h2 class="section-title">Education</h2>
+  <div style="display:flex; flex-direction:column; gap:1.2rem; max-width:720px;">
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-body">
+        <h3>B.Tech — Computer Science &amp; Engineering</h3>
+        <p class="inst">Malla Reddy College of Engineering &amp; Technology</p>
+        <p class="period">2024 – Present &nbsp;·&nbsp; CGPA: 7.62/10</p>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">🏫</div>
+      <div class="edu-body">
+        <h3>Diploma — Engineering &amp; Technology</h3>
+        <p class="inst">Samskruti College of Eng&amp;Tech · State Board of Technical Education, Telangana</p>
+        <p class="period">2021 – 2024 &nbsp;·&nbsp; CGPA: 8.03/10</p>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">🏅</div>
+      <div class="edu-body">
+        <h3>Secondary Education (SSC)</h3>
+        <p class="inst">Vimukthi Mission High School · Board of Secondary Education, Telangana</p>
+        <p class="period">2021 &nbsp;·&nbsp; CGPA: 10/10</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CERTIFICATIONS & ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label">// recognition &amp; credentials</p>
+  <h2 class="section-title">Certifications &amp; Achievements</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:1.5rem;">
+    <div class="project-card">
+      <div style="font-size:1.8rem; margin-bottom:1rem;">🏆</div>
+      <h3>Python Training Certification</h3>
+      <p>Issued by <strong style="color:var(--text)">NSIC</strong> (National Small Industries Corporation). Secured <strong style="color:var(--accent2)">A1 Grade</strong>.</p>
+    </div>
+    <div class="project-card">
+      <div style="font-size:1.8rem; margin-bottom:1rem;">💻</div>
+      <h3>Web Development Virtual Internship</h3>
+      <p>Completed a virtual internship in web development issued by <strong style="color:var(--text)">CodSoft.in</strong>. Covered HTML, CSS, and JavaScript.</p>
+    </div>
+    <div class="project-card">
+      <div style="font-size:1.8rem; margin-bottom:1rem;">🎖️</div>
+      <h3>SSC Perfect Score</h3>
+      <p>Achieved a <strong style="color:var(--accent2)">CGPA of 10/10</strong> in Secondary Education at Vimukthi Mission High School, Telangana.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <p class="section-label">// let's connect</p>
+  <h2 class="section-title">Get In Touch</h2>
+  <p class="contact-sub">Whether it's an internship, a project idea, or just to say hi — my inbox is open.</p>
+  <div class="contact-links">
+    <a href="tel:+919177841986" class="contact-link">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +91-9177841986
+    </a>
+    <a href="mailto:perumalanand2005@gmail.com" class="contact-link">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      perumalanand2005@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/anand-kumar-b1b4a9372" target="_blank" class="contact-link">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="https://github.com/Bobbyanand" target="_blank" class="contact-link">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+      GitHub
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Perumala Anand Kumar</span>
+  <span>Built with HTML &amp; CSS · Hyderabad, India</span>
+</footer>
+
+</body>
+</html>
